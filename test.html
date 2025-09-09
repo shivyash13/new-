@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BHOJAN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+      :root {
+        --bg-dark: #0d0d0d;
+        --panel-bg: rgba(20, 20, 20, 0.7);
+        --panel-border: rgba(255, 255, 255, 0.1);
+        --text-light: #f0f0f0;
+        --text-muted: #888888;
+        --accent-red: #e52e2e;
+        --accent-red-dark: #b91c1c;
+        --red-glow: 0 0 15px rgba(229, 46, 46, 0.5), 0 0 5px rgba(229, 46, 46, 0.8);
+      }
+      body {
+        font-family: 'Poppins', sans-serif;
+        background-color: var(--bg-dark);
+        color: var(--text-light);
+      }
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: -1;
+        background-image: 
+          radial-gradient(ellipse at 50% 20%, rgba(229, 46, 46, 0.2), transparent 70%),
+          url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAz/AARCAEOAeADAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1VXV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/aAAwDAQACEQMRAD8A/v4ooooAKKKKACiiigAooooAKKKKAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigA-');
+        background-size: auto, cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+      }
+      .glass-panel {
+        background-color: var(--panel-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--panel-border);
+      }
+      .btn-gradient {
+        background-image: linear-gradient(to right, var(--accent-red), var(--accent-red-dark));
+        box-shadow: 0 4px 15px 0 rgba(229, 46, 46, 0.4);
+        transition: all 0.3s ease-in-out;
+      }
+      .btn-gradient:hover {
+        box-shadow: var(--red-glow);
+        transform: translateY(-2px);
+      }
+      .card-hover-glow::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(45deg, var(--accent-red), transparent, var(--accent-red));
+        -webkit-mask: 
+          linear-gradient(#fff 0 0) content-box, 
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out;
+        pointer-events: none;
+      }
+      .card-hover-glow:hover::after {
+        opacity: 1;
+      }
+      @keyframes pulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(229, 46, 46, 0.7); }
+        70% { box-shadow: 0 0 0 10px rgba(229, 46, 46, 0); }
+      }
+      .animate-pulse-red {
+        animation: pulse 2s infinite;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      .animate-fade-in {
+        animation: fadeIn 1s ease-out forwards;
+      }
+      @keyframes iconGlow {
+        0%, 100% { box-shadow: var(--red-glow); transform: scale(1); }
+        50% { box-shadow: 0 0 30px rgba(229, 46, 46, 0.8), 0 0 10px rgba(229, 46, 46, 1); transform: scale(1.05); }
+      }
+      .animate-icon-glow {
+        animation: iconGlow 3s ease-in-out infinite;
+      }
+      @keyframes textReveal {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-text-reveal {
+        opacity: 0;
+        animation: textReveal 0.8s ease-out forwards;
+        animation-delay: calc(var(--stagger, 0) * 0.2s + 0.5s);
+      }
+      @keyframes buttonSlideUp {
+        from { opacity: 0; transform: translateY(40px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-button-slide-up {
+        opacity: 0;
+        animation: buttonSlideUp 1s ease-out forwards;
+        animation-delay: 1.2s;
+      }
+      /* Hide scrollbar for Chrome, Safari and Opera */
+      .no-scrollbar::-webkit-scrollbar {
+          display: none;
+      }
+      /* Hide scrollbar for IE, Edge and Firefox */
+      .no-scrollbar {
+          -ms-overflow-style: none;  /* IE and Edge */
+          scrollbar-width: none;  /* Firefox */
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+    "react": "https://esm.sh/react@18.2.0"
+  }
+}
+</script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="text/babel" data-type="module">
+      import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+      import ReactDOM from 'react-dom/client';
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+      import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+      import { getFirestore, doc, addDoc, deleteDoc, onSnapshot, collection, query, getDocs, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+      // --- CONSTANTS ---
+      const MERCHANT_NUMBER_LOCAL = '8080935258';
+      const MERCHANT_FULL = '91' + MERCHANT_NUMBER_LOCAL.replace(/\D/g, '');
+
+      const sampleMenu = () => [
+        { id: 'm1', name: 'Paneer Butter Masala', desc: 'Creamy paneer with rich tomato gravy', price: 180, img: 'https://placehold.co/600x400/FF5733/FFFFFF?text=Paneer+Masala' },
+        { id: 'm2', name: 'Veg Biryani', desc: 'Fragrant basmati rice with veggies and spices', price: 150, img: 'https://placehold.co/600x400/33FF57/FFFFFF?text=Veg+Biryani' },
+        { id: 'm3', name: 'Chicken Curry', desc: 'Traditional spicy chicken curry', price: 220, img: 'https://placehold.co/600x400/5733FF/FFFFFF?text=Chicken+Curry' },
+        { id: 'm4', name: 'Masala Dosa', desc: 'Crispy dosa with lightly spiced potato filling', price: 90, img: 'https://placehold.co/600x400/FF33A1/FFFFFF?text=Masala+Dosa' },
+        { id: 'm5', name: 'Schezwan Noodles', desc: 'Spicy Indo-Chinese stir fry noodles', price: 140, img: 'https://placehold.co/600x400/33A1FF/FFFFFF?text=Schezwan+Noodles' }
+      ];
+
+      // --- COMPONENTS ---
+
+      const Header = ({ cartItemCount, onCartClick, onTitleClick }) => {
+        return (
+          <header className="py-3.5 px-4 flex items-center justify-between sticky top-0 z-40 bg-black/50 backdrop-blur-lg border-b border-white/10">
+            <div className="flex gap-3 items-center" onClick={onTitleClick}>
+              <div className="w-11 h-11 rounded-lg bg-red-600/10 flex items-center justify-center border border-red-500/20">
+                <i className="fas fa-utensils text-xl text-red-500"></i>
+              </div>
+              <div>
+                <div className="font-extrabold text-lg cursor-pointer" style={{color: 'var(--accent-red)'}}>BHOJAN</div>
+                <div className="text-sm text-gray-400">Bhookh Lagi? Hum Hain Na!</div>
+              </div>
+            </div>
+            <nav className="flex gap-2.5 items-center">
+              <a href="#menu" className="hidden sm:inline text-sm text-gray-300 no-underline mr-3 font-bold hover:text-red-500 transition-colors">Menu</a>
+              <button onClick={onCartClick} className="bg-white/5 text-red-400 py-2 px-3 rounded-full font-bold border border-white/10 cursor-pointer flex items-center gap-3 hover:bg-white/10 transition-colors">
+                <i className="fas fa-shopping-cart"></i>
+                <span className="bg-red-600 text-white w-7 h-7 flex items-center justify-center text-xs rounded-full font-extrabold">{cartItemCount}</span>
+              </button>
+            </nav>
+          </header>
+        );
+      };
+
+      const MenuItemCard = ({ item, cartItem, addToCart, changeQty }) => {
+        const handleAddToCart = () => {
+          addToCart(item);
+        };
+        
+        return (
+          <div className="relative flex flex-col rounded-xl overflow-hidden glass-panel card-hover-glow shadow-lg transition-all duration-300 ease-in-out hover:-translate-y-2 hover:shadow-[var(--red-glow)]">
+            <div className="w-full h-40 sm:h-44 overflow-hidden">
+              <img src={item.img} alt={item.name} className="w-full h-full object-cover block" />
+            </div>
+            <div className="p-3 sm:p-4 flex flex-col gap-2 flex-grow">
+              <h3 className="m-0 text-base sm:text-lg font-bold text-white">{item.name}</h3>
+              <p className="m-0 text-gray-400 text-sm leading-tight min-h-[40px] flex-grow">{item.desc}</p>
+              <div className="flex items-center justify-between mt-auto pt-2">
+                <div className="font-extrabold text-base sm:text-lg text-white">₹{Math.round(item.price)}</div>
+                {cartItem && cartItem.qty > 0 ? (
+                  <div className="flex gap-2 items-center bg-black/20 rounded-full border border-white/10 p-1">
+                    <button onClick={() => changeQty(item.id, -1)} className="bg-red-600 text-white w-6 h-6 sm:w-7 sm:h-7 rounded-full cursor-pointer text-lg font-bold flex items-center justify-center hover:bg-red-700 transition-colors">-</button>
+                    <span className="min-w-[20px] text-center font-bold text-white px-1">{cartItem.qty}</span>
+                    <button onClick={() => changeQty(item.id, 1)} className="bg-red-600 text-white w-6 h-6 sm:w-7 sm:h-7 rounded-full cursor-pointer text-lg font-bold flex items-center justify-center hover:bg-red-700 transition-colors">+</button>
+                  </div>
+                ) : (
+                  <button onClick={handleAddToCart} className="btn-gradient border-none text-white py-1.5 px-3 sm:py-2 sm:px-4 rounded-lg cursor-pointer font-bold text-sm sm:text-base">
+                    Add
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      const SkeletonCard = () => (
+        <div className="rounded-xl glass-panel p-4 animate-pulse">
+          <div className="bg-gray-700/50 h-36 rounded-lg"></div>
+          <div className="space-y-3 mt-4">
+            <div className="h-4 bg-gray-700/50 rounded w-3/4"></div>
+            <div className="h-3 bg-gray-700/50 rounded w-full"></div>
+            <div className="h-3 bg-gray-700/50 rounded w-1/2"></div>
+            <div className="flex justify-between items-center pt-2">
+              <div className="h-6 bg-gray-700/50 rounded w-1/4"></div>
+              <div className="h-10 bg-gray-700/50 rounded-lg w-1/3"></div>
+            </div>
+          </div>
+        </div>
+      );
+
+      const Menu = ({ menu, isLoading, addToCart, changeQty, cart }) => {
+        return (
+          <>
+            <div className="glass-panel rounded-xl p-5 shadow-lg flex justify-between items-center mb-6">
+              <div>
+                <h1 className="m-0 mb-1.5 text-2xl font-extrabold text-white">Our Menu</h1>
+                <div className="text-gray-400">Tap add to include an item in the cart.</div>
+              </div>
+            </div>
+            <section id="menu">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {isLoading ? (
+                  Array.from({ length: 8 }).map((_, i) => <SkeletonCard key={i} />)
+                ) : (
+                  menu.map(item => {
+                    const cartItem = cart.find(ci => ci.id === item.id);
+                    return <MenuItemCard key={item.id} item={item} cartItem={cartItem} addToCart={addToCart} changeQty={changeQty} />;
+                  })
+                )}
+              </div>
+            </section>
+          </>
+        );
+      };
+
+      const usePrevious = (value) => {
+          const ref = useRef();
+          useEffect(() => {
+              ref.current = value;
+          });
+          return ref.current;
+      };
+
+      const Cart = ({ cart, changeQty, clearCart, isOpen, onClose, isMobile = false }) => {
+        const [customerName, setCustomerName] = useState('');
+        const [customerMobile, setCustomerMobile] = useState('');
+        const [customerAddress, setCustomerAddress] = useState('');
+        const [location, setLocation] = useState({ lat: null, lng: null, mapsUrl: null });
+        const [locStatus, setLocStatus] = useState('Share your location for delivery.');
+        const [orderMsg, setOrderMsg] = useState('');
+        const [isLocating, setIsLocating] = useState(false);
+        const [isSending, setIsSending] = useState(false);
+        const [highlightedItemId, setHighlightedItemId] = useState(null);
+        const [animateContent, setAnimateContent] = useState(false);
+
+        const prevCart = usePrevious(cart);
+
+        useEffect(() => {
+          if (isMobile) {
+            if (isOpen) {
+              const timer = setTimeout(() => {
+                setAnimateContent(true);
+              }, 150);
+              return () => clearTimeout(timer);
+            } else {
+              setAnimateContent(false);
+            }
+          }
+        }, [isOpen, isMobile]);
+
+
+        useEffect(() => {
+          if (!prevCart) return;
+
+          let changedId = null;
+
+          if (cart.length > prevCart.length) {
+              const newItem = cart.find(item => !prevCart.some(p => p.id === item.id));
+              changedId = newItem?.id || null;
+          } else {
+            for (const currentItem of cart) {
+                const previousItem = prevCart.find(p => p.id === currentItem.id);
+                if (previousItem && currentItem.qty !== previousItem.qty) {
+                    changedId = currentItem.id;
+                    break;
+                }
+            }
+          }
+          
+          if (changedId) {
+              setHighlightedItemId(changedId);
+              const timer = setTimeout(() => {
+                  setHighlightedItemId(null);
+              }, 500);
+              return () => clearTimeout(timer);
+          }
+        }, [cart, prevCart]);
+
+        const cartTotal = useMemo(() => {
+          return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        }, [cart]);
+
+        const captureLocation = useCallback(() => {
+          return new Promise((resolve, reject) => {
+            if (!navigator.geolocation) {
+              setLocStatus('Geolocation is not supported by your browser.');
+              reject(new Error('Geolocation not supported'));
+              return;
+            }
+            setIsLocating(true);
+            setLocStatus('Getting your location...');
+            navigator.geolocation.getCurrentPosition(
+              (position) => {
+                const newLocation = {
+                  lat: position.coords.latitude,
+                  lng: position.coords.longitude,
+                  mapsUrl: `https://maps.google.com/?q=${position.coords.latitude},${position.coords.longitude}`,
+                };
+                setLocation(newLocation);
+                setLocStatus('Location ready!');
+                setIsLocating(false);
+                resolve(newLocation);
+              },
+              (error) => {
+                let msg = 'Could not get location. ';
+                if (error.code === 1) msg += 'Permission denied.';
+                else if (error.code === 2) msg += 'Position unavailable.';
+                else if (error.code === 3) msg += 'Request timed out.';
+                setLocStatus(msg);
+                setIsLocating(false);
+                reject(error);
+              },
+              { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+            );
+          });
+        }, []);
+
+        const handleMobileChange = (e) => {
+          const value = e.target.value;
+          if (/^\d*$/.test(value) && value.length <= 10) {
+            setCustomerMobile(value);
+          }
+        };
+
+        const sendOrder = async () => {
+          if (!customerName || !customerMobile) {
+            setOrderMsg('Please enter your name and mobile number.');
+            return;
+          }
+          if (cart.length === 0) {
+            setOrderMsg('Your cart is empty. Please add items first.');
+            return;
+          }
+
+          setIsSending(true);
+          setOrderMsg('Processing your order...');
+          
+          let finalLocation = location;
+          try {
+              if (!location.lat) {
+                  finalLocation = await captureLocation();
+              }
+          } catch (e) {
+              if (!customerAddress) {
+                  setOrderMsg('Could not get GPS. Allow location or enter a fallback address.');
+                  setIsSending(false);
+                  return;
+              }
+          }
+
+          setOrderMsg('Building order message...');
+          const lines = [
+              '*📦 New Order — BHOJAN*',
+              `*Customer:* ${customerName}`,
+              `*Mobile:* ${customerMobile}`,
+              customerAddress ? `*Address:* ${customerAddress}` : '',
+              finalLocation.mapsUrl ? `*Location:* ${finalLocation.mapsUrl}` : '',
+              '',
+              '*Items:*',
+              ...cart.map(it => `${it.name} × ${it.qty} — ₹${Math.round(it.price * it.qty)}`),
+              '',
+              `*Total:* ₹${Math.round(cartTotal)}`,
+              '',
+              'Please confirm and prepare for delivery. Thank you!'
+          ];
+
+          const text = encodeURIComponent(lines.filter(Boolean).join('\n'));
+          const waUrl = `https://wa.me/${MERCHANT_FULL}?text=${text}`;
+
+          const link = document.createElement('a');
+          link.href = waUrl;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          
+          setOrderMsg('Order sent! Opening WhatsApp...');
+          clearCart();
+          setCustomerName('');
+          setCustomerMobile('');
+          setCustomerAddress('');
+          setLocation({ lat: null, lng: null, mapsUrl: null });
+          setLocStatus('Share your location for delivery.');
+          setTimeout(() => {
+            onClose();
+            setOrderMsg('');
+          }, 2000);
+
+          setIsSending(false);
+        };
+        
+        const cartInnerContent = (
+          <>
+            <div className="flex-grow overflow-y-auto flex flex-col gap-3 md:max-h-[300px] no-scrollbar">
+              {cart.length === 0 ? (
+                <p className={`text-gray-400 transition-opacity duration-300 ${isMobile && !animateContent ? 'opacity-0' : 'opacity-100'}`}>Cart is empty — add items from menu.</p>
+              ) : (
+                cart.map((item, index) => (
+                  <div 
+                    key={item.id} 
+                    className={`flex justify-between items-center p-3 rounded-lg transition-all duration-300 ease-in-out bg-black/20 ${highlightedItemId === item.id ? 'scale-105' : 'scale-100'} ${isMobile && !animateContent ? 'opacity-0 translate-y-4' : 'opacity-100 translate-y-0'}`}
+                    style={isMobile ? { transitionDelay: `${index * 50}ms` } : {}}
+                  >
+                    <div>
+                      <div className="font-bold text-white">{item.name}</div>
+                      <div className="text-sm text-gray-400">₹{Math.round(item.price)} × {item.qty}</div>
+                    </div>
+                    <div className="flex gap-2 items-center">
+                      <button onClick={() => changeQty(item.id, -1)} className="bg-white/10 text-white w-8 h-8 rounded-md cursor-pointer hover:bg-white/20">-</button>
+                      <button onClick={() => changeQty(item.id, 1)} className="bg-white/10 text-white w-8 h-8 rounded-md cursor-pointer hover:bg-white/20">+</button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            <div className={`mt-auto pt-4 border-t border-white/10 ${isMobile ? `transition-all duration-300 ${!animateContent ? 'opacity-0 translate-y-4' : 'opacity-100 translate-y-0'}` : ''}`} style={isMobile ? { transitionDelay: `${(cart.length || 1) * 50}ms` } : {}}>
+              <div className="flex justify-between mt-2.5 font-extrabold text-lg text-white">
+                <span>Total</span>
+                <span>₹{Math.round(cartTotal)}</span>
+              </div>
+              
+              <div className="mt-4 flex flex-col gap-4">
+                <input value={customerName} onChange={(e) => setCustomerName(e.target.value)} className="w-full py-3 bg-transparent border-b-2 border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-red-500 transition-colors" placeholder="Your name" />
+                <input value={customerMobile} onChange={handleMobileChange} className="w-full py-3 bg-transparent border-b-2 border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-red-500 transition-colors" placeholder="Your mobile (for merchant)" />
+                <input value={customerAddress} onChange={(e) => setCustomerAddress(e.target.value)} className="w-full py-3 bg-transparent border-b-2 border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-red-500 transition-colors" placeholder="Address (optional fallback)" />
+              </div>
+
+              <div className="mt-4 flex flex-col sm:flex-row gap-3">
+                <button onClick={captureLocation} disabled={isLocating || !!location.lat} className="flex-1 bg-transparent border-2 border-gray-700 text-gray-300 p-3 rounded-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-800 transition-colors font-bold">
+                  {isLocating ? <i className="fas fa-spinner fa-spin"></i> : <i className="fas fa-location-dot"></i>}
+                  {location.lat ? ' Shared' : ' Location'}
+                </button>
+                <button onClick={sendOrder} disabled={isSending} className="flex-[2] btn-gradient text-white p-3 rounded-lg border-none cursor-pointer font-extrabold disabled:opacity-50">
+                  {isSending ? <i className="fas fa-spinner fa-spin"></i> : <i className="fab fa-whatsapp"></i>} Send Order
+                </button>
+              </div>
+              
+              <div className="mt-2 text-gray-400 text-xs text-center">
+                {location.mapsUrl ? (
+                    <>Location Ready <a href={location.mapsUrl} target="_blank" rel="noopener noreferrer" className="text-red-500 font-bold">Open Map</a></>
+                ) : locStatus}
+              </div>
+              {orderMsg && <div className="mt-2 text-sm text-center text-amber-500">{orderMsg}</div>}
+            </div>
+          </>
+        );
+
+        const desktopCart = (
+          <div className="glass-panel rounded-xl p-5 shadow-lg h-full flex flex-col">
+               <h2 className="font-extrabold text-xl mb-4 text-white">Your Cart</h2>
+               {cartInnerContent}
+          </div>
+        );
+
+        if (isMobile) {
+          return (
+            <div className={`lg:hidden fixed inset-0 z-[100] transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+              <div className="absolute inset-0 bg-black/80" onClick={onClose}></div>
+              <aside className={`fixed top-0 right-0 h-full w-full max-w-md bg-black/90 backdrop-blur-lg border-l border-white/10 flex flex-col transition-transform duration-300 ease-in-out z-[120] ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+                  <header className="flex items-center justify-between p-4 border-b border-white/10 flex-shrink-0">
+                       <h2 className="font-extrabold text-xl text-white">Your Cart</h2>
+                       <button onClick={onClose} className="text-gray-400 hover:text-white w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors">
+                          <i className="fas fa-times text-xl"></i>
+                       </button>
+                  </header>
+                  <div className="p-4 flex flex-col flex-grow overflow-y-auto">
+                    {cartInnerContent}
+                  </div>
+              </aside>
+            </div>
+          );
+        }
+
+        return desktopCart;
+      };
+
+      const SplashScreen = ({ onGetStarted }) => (
+        <div className="min-h-screen w-full flex flex-col justify-center items-center p-6 text-center bg-transparent overflow-hidden relative">
+          <div className="relative z-10 flex flex-col items-center justify-center flex-grow">
+            <div className="flex flex-col items-center gap-6 animate-fade-in">
+              <div className="w-24 h-24 rounded-2xl bg-red-600/10 flex items-center justify-center border-2 border-red-500/30 animate-icon-glow">
+                <i className="fas fa-utensils text-5xl text-red-500"></i>
+              </div>
+              <div className="flex flex-col items-center gap-2">
+                  <h1 className="text-6xl font-extrabold tracking-widest text-white animate-text-reveal" style={{ '--stagger': 1 }}>
+                    BHOJAN
+                  </h1>
+                  <p className="text-gray-400 max-w-sm mx-auto animate-text-reveal" style={{ '--stagger': 2 }}>
+                    Delicious Indian food, delivered fast.
+                  </p>
+              </div>
+            </div>
+          </div>
+          <div className="relative z-10 w-full max-w-sm p-4 animate-button-slide-up">
+            <button onClick={onGetStarted} className="w-full btn-gradient text-white font-bold py-4 px-6 rounded-full text-lg">
+              Get Started
+            </button>
+          </div>
+        </div>
+      );
+
+      const AdminPanel = ({ onClose, db, appId, menu }) => {
+        const [newItemName, setNewItemName] = useState('');
+        const [newItemDesc, setNewItemDesc] = useState('');
+        const [newItemPrice, setNewItemPrice] = useState('');
+        const [newItemImgUrl, setNewItemImgUrl] = useState('');
+        const [status, setStatus] = useState('');
+        const [isAdding, setIsAdding] = useState(false);
+
+        const handleAddItem = async (e) => {
+          e.preventDefault();
+          if (!newItemName || !newItemDesc || !newItemPrice || !newItemImgUrl) {
+            setStatus('Please fill all fields and provide an image URL.');
+            return;
+          }
+
+          setIsAdding(true);
+          setStatus('Adding item...');
+
+          const price = parseFloat(newItemPrice);
+
+          try {
+            const menuCollectionRef = collection(db, `artifacts/${appId}/public/data/menuItems`);
+            await addDoc(menuCollectionRef, {
+              name: newItemName,
+              desc: newItemDesc,
+              price: price,
+              img: newItemImgUrl,
+            });
+            setStatus('Item added successfully!');
+            setNewItemName('');
+            setNewItemDesc('');
+            setNewItemPrice('');
+            setNewItemImgUrl('');
+          } catch (error) {
+            console.error('Error adding document:', error);
+            setStatus('Failed to add item. Check console for details.');
+          } finally {
+            setIsAdding(false);
+          }
+        };
+
+        const handleRemoveItem = async (itemId) => {
+          setStatus('Removing item...');
+          try {
+            const itemDocRef = doc(db, `artifacts/${appId}/public/data/menuItems/${itemId}`);
+            await deleteDoc(itemDocRef);
+            setStatus('Item removed successfully!');
+          } catch (error) {
+            console.error('Error removing document:', error);
+            setStatus('Failed to remove item. Check console for details.');
+          }
+        };
+
+        const firestoreItems = menu.filter(item => !item.id.startsWith('m'));
+
+        return (
+          <div className="fixed inset-0 z-[200] bg-black/80 flex items-center justify-center p-4 overflow-y-auto" onClick={onClose}>
+            <div className="glass-panel w-full max-w-2xl rounded-xl p-6 shadow-2xl my-8" onClick={e => e.stopPropagation()}>
+              <div className="flex justify-between items-center mb-4 border-b border-white/10 pb-3">
+                <h2 className="font-extrabold text-2xl text-white">Admin Panel</h2>
+                <button onClick={onClose} className="text-gray-400 hover:text-white transition-colors">
+                  <i className="fas fa-times text-xl"></i>
+                </button>
+              </div>
+              
+              {/* Add New Item Form */}
+              <div className="mb-8">
+                <h3 className="font-bold text-xl mb-3">Add New Item</h3>
+                <form onSubmit={handleAddItem} className="flex flex-col gap-4">
+                  <input type="text" value={newItemName} onChange={e => setNewItemName(e.target.value)} placeholder="Item Name" className="w-full p-3 bg-black/20 text-white rounded-lg border border-gray-700 focus:outline-none focus:border-red-500" />
+                  <input type="text" value={newItemDesc} onChange={e => setNewItemDesc(e.target.value)} placeholder="Description" className="w-full p-3 bg-black/20 text-white rounded-lg border border-gray-700 focus:outline-none focus:border-red-500" />
+                  <input type="number" value={newItemPrice} onChange={e => setNewItemPrice(e.target.value)} placeholder="Price" step="1" className="w-full p-3 bg-black/20 text-white rounded-lg border border-gray-700 focus:outline-none focus:border-red-500" />
+                  <input type="url" value={newItemImgUrl} onChange={e => setNewItemImgUrl(e.target.value)} placeholder="Image URL (e.g., https://example.com/image.jpg)" className="w-full p-3 bg-black/20 text-white rounded-lg border border-gray-700 focus:outline-none focus:border-red-500" />
+
+                  <button type="submit" disabled={isAdding} className="btn-gradient w-full py-3 rounded-lg font-bold disabled:opacity-50">
+                    {isAdding ? 'Adding...' : 'Add Item'}
+                  </button>
+                  {status && <div className="mt-2 text-sm text-center text-amber-500">{status}</div>}
+                </form>
+              </div>
+
+              {/* Current Items List */}
+              <div>
+                <h3 className="font-bold text-xl mb-3">Current Menu Items (Editable)</h3>
+                <div className="flex flex-col gap-3 max-h-64 overflow-y-auto no-scrollbar">
+                  {firestoreItems.length === 0 ? (
+                    <p className="text-gray-400 text-sm">No items added from this panel yet.</p>
+                  ) : (
+                    firestoreItems.map(item => (
+                      <div key={item.id} className="flex justify-between items-center bg-black/20 p-3 rounded-lg border border-gray-700">
+                        <div className="flex-grow flex items-center gap-4">
+                            <img src={item.img} alt={item.name} className="w-12 h-12 object-cover rounded-md" />
+                            <div>
+                                <div className="font-bold text-white">{item.name}</div>
+                                <div className="text-sm text-gray-400">₹{item.price}</div>
+                            </div>
+                        </div>
+                        <button onClick={() => handleRemoveItem(item.id)} className="bg-red-600 text-white px-3 py-1 rounded-md font-bold text-xs hover:bg-red-700 transition-colors">
+                          Remove
+                        </button>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      const App = () => {
+        const [appState, setAppState] = useState('splash');
+        const [menu, setMenu] = useState([]);
+        const [cart, setCart] = useState([]);
+        const [isCartOpen, setIsCartOpen] = useState(false);
+        const [isLoadingMenu, setIsLoadingMenu] = useState(true);
+        const [bhojanClicks, setBhojanClicks] = useState(0);
+        const [showAdminPanel, setShowAdminPanel] = useState(false);
+        const [firebaseReady, setFirebaseReady] = useState(false);
+        const firebaseRef = useRef({ db: null, auth: null, userId: null, appId: null });
+
+        const totalCartItems = cart.reduce((sum, item) => sum + item.qty, 0);
+
+        // Firebase Initialization
+        useEffect(() => {
+          const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+          const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+          const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+          
+          try {
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
+            const db = getFirestore(app);
+            
+            firebaseRef.current.appId = appId;
+            firebaseRef.current.db = db;
+            firebaseRef.current.auth = auth;
+
+            onAuthStateChanged(auth, async (user) => {
+              if (user) {
+                firebaseRef.current.userId = user.uid;
+              } else {
+                try {
+                  if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                  } else {
+                    await signInAnonymously(auth);
+                  }
+                } catch (e) {
+                  console.error("Firebase auth failed:", e);
+                }
+              }
+              setFirebaseReady(true);
+            });
+          } catch (e) {
+            console.error("Firebase initialization error:", e);
+          }
+        }, []);
+        
+        // Fetch menu from Sanity and Firestore
+        useEffect(() => {
+          if (!firebaseReady) return;
+
+          setIsLoadingMenu(true);
+          const menuCollectionRef = collection(firebaseRef.current.db, `artifacts/${firebaseRef.current.appId}/public/data/menuItems`);
+          
+          const unsubscribe = onSnapshot(menuCollectionRef, (snapshot) => {
+              const firestoreItems = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+              if (firestoreItems.length > 0) {
+                  setMenu(firestoreItems);
+              } else {
+                  setMenu(sampleMenu());
+              }
+              setIsLoadingMenu(false);
+          }, (error) => {
+              console.error("Error fetching Firestore menu:", error);
+              setMenu(sampleMenu());
+              setIsLoadingMenu(false);
+          });
+
+          return () => unsubscribe();
+        }, [firebaseReady]);
+
+        const addToCart = useCallback((item) => {
+          setCart(prevCart => {
+            const existingItem = prevCart.find(ci => ci.id === item.id);
+            if (existingItem) {
+              return prevCart.map(ci => ci.id === item.id ? { ...ci, qty: ci.qty + 1 } : ci);
+            }
+            return [...prevCart, { id: item.id, name: item.name, price: item.price, qty: 1 }];
+          });
+        }, []);
+
+        const changeQty = useCallback((id, delta) => {
+          setCart(prevCart => {
+            const item = prevCart.find(ci => ci.id === id);
+            if (!item) return prevCart;
+            const newQty = item.qty + delta;
+            if (newQty <= 0) return prevCart.filter(ci => ci.id !== id);
+            return prevCart.map(ci => ci.id === id ? { ...ci, qty: newQty } : ci);
+          });
+        }, []);
+
+        const clearCart = useCallback(() => setCart([]), []);
+
+        const handleTitleClick = () => {
+          setBhojanClicks(prev => prev + 1);
+        };
+
+        useEffect(() => {
+          if (bhojanClicks >= 5) {
+            setShowAdminPanel(true);
+            setBhojanClicks(0);
+          }
+          const timer = setTimeout(() => {
+            setBhojanClicks(0);
+          }, 2000);
+          return () => clearTimeout(timer);
+        }, [bhojanClicks]);
+
+        if (appState === 'splash') {
+          return <SplashScreen onGetStarted={() => setAppState('main')} />;
+        }
+        
+        return (
+          <div className="min-h-screen">
+            <Header cartItemCount={totalCartItems} onCartClick={() => setIsCartOpen(true)} onTitleClick={handleTitleClick} />
+            
+            <div className="max-w-[1200px] mx-auto my-6 px-4">
+              <div className="glass-panel rounded-xl p-5 shadow-lg mb-8">
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex items-center justify-between flex-wrap gap-2">
+                    <div className="font-extrabold text-lg text-white">Order Hot & Fresh — Delivered to your Door Step</div>
+                    <div className="text-sm text-gray-400">Open now • Delivery in 30–45 min</div>
+                  </div>
+                  <div className="text-gray-400">Select items, share live location and send order directly to merchant's WhatsApp.</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="max-w-[1200px] mx-auto px-4 grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-8 items-start">
+              <main>
+                <Menu menu={menu} isLoading={isLoadingMenu} addToCart={addToCart} changeQty={changeQty} cart={cart} />
+              </main>
+              <aside className="hidden lg:block lg:sticky lg:top-24">
+                   <Cart cart={cart} changeQty={changeQty} clearCart={clearCart} isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
+              </aside>
+            </div>
+
+            <Cart cart={cart} changeQty={changeQty} clearCart={clearCart} isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} isMobile />
+
+            {totalCartItems > 0 && !isCartOpen && (
+              <button
+                onClick={() => setIsCartOpen(true)}
+                className="lg:hidden fixed right-4 bottom-4 btn-gradient text-white rounded-full h-14 w-14 font-extrabold flex items-center justify-center z-50 cursor-pointer shadow-lg animate-pulse-red"
+              >
+                <i className="fas fa-shopping-cart text-lg"></i>
+                <span className="absolute -top-1 -right-1 bg-white text-red-600 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">{totalCartItems}</span>
+              </button>
+            )}
+
+            {showAdminPanel && (
+              <AdminPanel onClose={() => setShowAdminPanel(false)} db={firebaseRef.current.db} appId={firebaseRef.current.appId} menu={menu} />
+            )}
+          </div>
+        );
+      };
+
+      // --- RENDER APP ---
+      const rootElement = document.getElementById('root');
+      if (!rootElement) {
+        throw new Error("Could not find root element to mount to");
+      }
+
+      const root = ReactDOM.createRoot(rootElement);
+      root.render(
+        <React.StrictMode>
+          <App />
+        </React.StrictMode>
+      );
+    </script>
+  </body>
+</html>
